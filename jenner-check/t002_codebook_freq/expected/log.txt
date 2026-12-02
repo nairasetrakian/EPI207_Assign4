@@ -1,0 +1,214 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-in for CHIS.adult07: 64 invented rows, same column names as the CHIS 2007 adult file */
+5          libname chis ".";
+NOTE: Library CHIS assigned path=..
+6          data chis.adult07;
+7            length SRAGE_P SRSEX RACEDOF AHEDUC POVGWD_P WRKST DSTRS30 DSTRS12 PROXY AD47 8;
+8            array rakedw{0:80} rakedw0-rakedw80;
+9            do i = 1 to 64;
+10             SRAGE_P  = 18 + mod(i*7, 50);
+11             SRSEX    = 1 + mod(i, 2);
+12             RACEDOF  = 1 + mod(i*3, 8);
+13             AHEDUC   = choosen(1 + mod(i*5, 11), 1,2,3,4,5,6,7,8,9,10,91);
+14             POVGWD_P = round(0.2 + mod(i*13, 50)/10, 0.01);
+15             WRKST    = 1 + mod(i*3, 5);
+16             DSTRS30  = 1 + (mod(i, 5) > 0);
+17             DSTRS12  = 1 + (mod(i, 3) > 0);
+18             PROXY    = 2 - (mod(i, 16) = 0);
+19             AD47     = 1 + (mod(i, 4) > 0);
+20             do j = 0 to 80;
+21               rakedw{j} = 100 + mod(i*j + 3*j + i, 37);
+22             end;
+23             output;
+24           end;
+25           drop i j;
+26         run;
+NOTE: DATA CHIS.ADULT07
+
+
+NOTE: The data set CHIS.ADULT07 has 64 observations and 91 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         /* upstream Assignment4_data_cleaning.sas, so CHIS.cleandata exists for this script */
+29
+30         /********DATA CLEANING*********/
+31         /*formatting and defining valid values of covariates*/
+32         PROC FORMAT;
+33         VALUE AGE /*Used SRAGE_P to create age categories*/
+34         	  18 - 25 = "18-25"
+35         	  26 - 34 = "26-34"
+36         	  35 - 49 = "35-49"
+37         	  50 - HIGH = "50+"
+38         ;
+39         VALUE SEX /*SRSEX renamed*/
+40               1 = "MALE"
+41               2 = "FEMALE"
+42         ;
+43         VALUE RACE /*Used RACEDOF to create new Race categories*/
+44               1 = "HISPANIC"
+45               2 = "NON-HISPANIC WHITE"
+46               3 = "NON-HISPANIC BLACK"
+47               4 = "NON-HISPANIC AMERICAN INDIAN/ALASKAN"
+48               5 = "NON-HISPANIC ASIAN"
+49               6 = "NON-HISPANIC OTHER"
+50         ;
+51         VALUE EDUC /*Used AHEDUC to create new Race categories*/
+52         	  1 = "< HIGH-SCHOOL DEGREE"
+53         	  2 = "HIGH-SCHOOL GRADUATE"
+54         	  3 = "SOME COLLEGE"
+55         	  4 = "COLLEGE OR MORE"
+56         ;
+57         VALUE POVLL /*used POVGWD_P to create poverty thresholds*/
+58               LOW - 0.99 = "<100% FPL"
+59               1 - 1.99 = "100-199% FPL"
+60               2 - 3.99 = "200-399% FPL"
+61               4 - HIGH = ">=400% FPL"
+62         ;
+63         VALUE WRKST
+64                1 = "FULL-TIME EMPLOYMENT"
+65                2 = "PART-TIME EMPLOYMENT"
+66                3 = "EMPLOYED, NOT AT WORK"
+67                4 = "UNEMPLOYED, LOOKING FOR WORK"
+68                5 = "UNEMPLOYED, NOT LOOKING FOR WORK"
+69         ;
+70         VALUE SPD /*Created using DSTRS30 and DSTRS12*/
+71         	  1 = "NO SPD"
+72         	  2 = "SPD"
+73         ;
+74         VALUE STD /*Created using AD47*/
+75         	  1 = "No"
+76         	  2 = "Yes"
+77         ;
+78
+79         /*Deleting irrelevant variables from CHIS dataset and keeping relevant variables (Keep: Age, Sex, Race, Education, Poverty level, Employmenet Status,
+80         Psychological Distress in the last 30 days and 12 months, Proxy interview, STDs)*/
+81         /*renaming variables*/
+82         DATA CHIS.cleandata;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT AGE defined (4 ranges).
+NOTE: FORMAT SEX defined (2 ranges).
+NOTE: FORMAT RACE defined (6 ranges).
+NOTE: FORMAT EDUC defined (4 ranges).
+NOTE: FORMAT POVLL defined (4 ranges).
+NOTE: FORMAT WRKST defined (5 ranges).
+NOTE: FORMAT SPD defined (2 ranges).
+NOTE: FORMAT STD defined (2 ranges).
+83         SET CHIS.adult07 (keep = SRAGE_P SRSEX RACEDOF AHEDUC POVGWD_P  WRKST
+84         					   DSTRS30 DSTRS12 PROXY AD47
+85         					   rakedw0-rakedw80
+86         			    rename = (SRAGE_P=AGE SRSEX=SEX POVGWD_P=POVLL));
+87         /*delete if proxy interview response is yes*/
+88         IF PROXY = 2 THEN PROXY = 2;
+89         ELSE DELETE;
+90
+91         /*recoding race variable from CHIS (RACEDOF) into 6 categories (1=Hispanic, 2=Non-hispanic white,
+92         3=non-hispanic black, 4=non-hispanic american indian/alaskan, 5=non-hispanic asian,
+93         6=non-hispanic other)*/
+94         RACE=.;
+95         IF RACEDOF=1 THEN RACE=1;
+96         IF RACEDOF=6 THEN RACE=2;
+97         IF RACEDOF=5 THEN RACE=3;
+98         IF RACEDOF=3 THEN RACE=4;
+99         IF RACEDOF=4 THEN RACE=5;
+100        IF RACEDOF=2 THEN RACE=6;
+101        IF RACEDOF=7 THEN RACE=6;
+102        IF RACEDOF=8 THEN RACE=6;
+103
+104        /*Recoding education variable from CHIS (AHEDUC) into 5 categories (1=full-time employment, 2=part-time employment
+105        3=employed, not at work, 4=unemployed,looking for work, 5=unemployed, not looking for work)*/
+106        EDUC=.;
+107        IF AHEDUC=1 THEN EDUC=1;
+108        IF AHEDUC=2 THEN EDUC=1;
+109        IF AHEDUC=91 THEN EDUC=1;
+110        IF AHEDUC=3 THEN EDUC=2;
+111        IF AHEDUC=4 THEN EDUC=3;
+112        IF AHEDUC=5 THEN EDUC=3;
+113        IF AHEDUC=6 THEN EDUC=3;
+114        IF AHEDUC=7 THEN EDUC=4;
+115        IF AHEDUC=8 THEN EDUC=4;
+116        IF AHEDUC=9 THEN EDUC=4;
+117        IF AHEDUC=10 THEN EDUC=4;
+118
+119        /*Recoding Serious Psychological Distress variable (using DSTRS30 and DSTRS12) to SPD (Exposure)*/
+120        If DSTRS30<1 then delete; /*Delete proxy interviews*/
+121        If DSTRS12<1 then delete;
+122        SPD=.;
+123        IF DSTRS30=1 THEN SPD=2; /*SPD if DSTRS30 or DSTRS12 is answered Yes*/
+124        IF DSTRS12=1 THEN SPD=2;
+125        If DSTRS12=2 and DSTRS30=2 then SPD=1; /*NO SPD if DSTRS12 and DSTRS30 answered No*/
+126        IF SPD=. THEN SPD=1; /*if SPD missing, then NO SPD*/
+127
+128        /*Recoding STD testing variable (Outcome)*/
+129        IF ad47 <1 THEN DELETE; /*delete inapplicable or proxy skipped responses*/
+130
+131        STD=.; /*Recode AD47 as STD Testing*/
+132        If AD47=1 THEN STD=2;
+133        IF AD47=2 then STD=1;
+134
+135        FORMAT
+136        AGE AGE.
+137        SEX SEX.
+138        RACE RACE.
+139        EDUC EDUC.
+140        POVLL POVLL.
+141        WRKST WRKST.
+142        SPD SPD.
+143        STD STD.
+144        ;
+145        RUN;
+NOTE: DATA CHIS.CLEANDATA
+
+
+NOTE: There were 64 observations read from the data set CHIS.ADULT07.
+NOTE: The data set CHIS.CLEANDATA has 60 observations and 95 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+146
+147        LIBNAME CHIS ".";
+NOTE: Library CHIS assigned path=..
+148        /********CODEBOOK AND DATA DICTIONARY*********/
+149        /*Creating codebook using proc freq*/
+150        PROC FREQ DATA=CHIS.cleandata;
+151        Title 'Codebook';
+152        TABLE RACEDOF AHEDUC DSTRS30 DSTRS12 AD47
+153        AGE RACE EDUC POVLL WRKST SPD STD;
+154        format age age. race race. educ educ. povll povll. wrkst wrkst. spd spd. std std.;
+155        Label
+156        	  RACEDOF  = 'FORMER DOF RACE - ETHNICITY (old CHIS variable)'
+157        	  AHEDUC   = 'EDUCATIONAL ATTAINMENT (old CHIS variable)'
+158        	  DSTRS30  = 'EXPERIENCED SERIOUS PSYCHOLOGICAL DISTRESS IN THE PAST MONTH (old CHIS variable)'
+159        	  DSTRS12  = 'EXPERIENCED SERIOUS PSYCHOLOGICAL DISTRESS IN PAST YEAR (old CHIS variable)'
+160        	  AD47	   = 'TESTED FOR STD IN PAST 12 MOS (old CHIS variable)'
+161        	  AGE      = 'Age'
+162              RACE     = 'Race/ethnicity'
+163              EDUC     = 'Education status'
+164        	  POVLL    = 'Poverty level'
+165        	  WRKST    = 'Employment status'
+166        	  SPD      = 'Serious Psychological Distress (SPD) status'
+167        	  STD      = 'STD Testing';
+168        Where Sex = 2;
+169        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+170        /*creating a data dictionary with all covariates*/
+171        DATA CHIS.AdultDictionarynew;
+172        Title 'Data Dictionary';
+173        SET CHIS.cleandata (keep =
+174        						   RACEDOF AHEDUC DSTRS30 DSTRS12 AD47 PROXY rakedw0 rakedw80
+175        						   AGE RACE SEX EDUC POVLL WRKST SPD STD);
+176        Run;
+NOTE: DATA CHIS.ADULTDICTIONARYNEW
+
+
+NOTE: There were 60 observations read from the data set CHIS.CLEANDATA.
+NOTE: The data set CHIS.ADULTDICTIONARYNEW has 60 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

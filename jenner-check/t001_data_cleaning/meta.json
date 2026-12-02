@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_cleaning",
+  "source_file": "Assignment4_data_cleaning.sas",
+  "source_blob_sha": "0b891314d7c9e038cf4ddd47ce812069fa9fdea3",
+  "source_commit": "16d693a523921d48031fed22b70be703c0a7e014",
+  "notes": "CHIS 2007 libname path redirected to the bundle dir; CHIS.adult07 replaced by 64 invented rows in autoexec.sas"
+}
