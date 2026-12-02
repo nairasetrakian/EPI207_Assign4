@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_codebook_freq",
+  "source_file": "Assignment4_dictionary_codebook.sas",
+  "source_blob_sha": "84901e03365d306debffc54cd7e6879f3bc5af97",
+  "source_commit": "16d693a523921d48031fed22b70be703c0a7e014",
+  "notes": "CHIS 2007 libname path redirected to the bundle dir; CHIS.adult07 replaced by 64 invented rows in autoexec.sas; only the PROC FREQ codebook and dictionary DATA step are run (the rest of the file is not part of this bundle); cleaning step inlined in autoexec"
+}

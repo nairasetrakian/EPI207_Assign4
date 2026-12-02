@@ -1,0 +1,118 @@
+                                                        Codebook                 06:07 Wednesday, December 2, 2026     1
+
+                                                   The FREQ Procedure
+
+                                    FORMER DOF RACE - ETHNICITY (old CHIS variable)
+
+                                                                  Cumulative    Cumulative
+                              RACEDOF    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    2           8       25.00             8        25.00
+                                    4           8       25.00            16        50.00
+                                    6           8       25.00            24        75.00
+                                    8           8       25.00            32       100.00
+
+                                      EDUCATIONAL ATTAINMENT (old CHIS variable)
+
+                                                                 Cumulative    Cumulative
+                              AHEDUC    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1           3        9.38             3         9.38
+                                   2           3        9.38             6        18.75
+                                   3           3        9.38             9        28.13
+                                   4           3        9.38            12        37.50
+                                   5           3        9.38            15        46.88
+                                   6           3        9.38            18        56.25
+                                   7           2        6.25            20        62.50
+                                   8           3        9.38            23        71.88
+                                   9           3        9.38            26        81.25
+                                  10           3        9.38            29        90.63
+                                  91           3        9.38            32       100.00
+
+                    EXPERIENCED SERIOUS PSYCHOLOGICAL DISTRESS IN THE PAST MONTH (old CHIS variable)
+
+                                                                  Cumulative    Cumulative
+                              DSTRS30    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1           6       18.75             6        18.75
+                                    2          26       81.25            32       100.00
+
+                      EXPERIENCED SERIOUS PSYCHOLOGICAL DISTRESS IN PAST YEAR (old CHIS variable)
+
+                                                                  Cumulative    Cumulative
+                              DSTRS12    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1          11       34.38            11        34.38
+                                    2          21       65.63            32       100.00
+
+                                   TESTED FOR STD IN PAST 12 MOS (old CHIS variable)
+
+                                                                Cumulative    Cumulative
+                               AD47    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  2          32      100.00            32       100.00
+
+                                                          Age
+
+                                                                 Cumulative    Cumulative
+                               AGE      Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               18-25           5       15.63             5        15.63
+                               26-34           5       15.63            10        31.25
+                               35-49          10       31.25            20        62.50
+                               50+            12       37.50            32       100.00
+
+                                                    Race/ethnicity
+
+                                                                       Cumulative    Cumulative
+                        RACE                  Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        NON-HISPANIC WHITE           8       25.00             8        25.00
+                        NON-HISPANIC ASIAN           8       25.00            16        50.00
+                        NON-HISPANIC OTHER          16       50.00            32       100.00
+
+                                                   Education status
+
+                                                                        Cumulative    Cumulative
+                       EDUC                    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       < HIGH-SCHOOL DEGREE           9       28.13             9        28.13
+                       HIGH-SCHOOL GRADUATE           3        9.38            12        37.50
+                       SOME COLLEGE                   9       28.13            21        65.63
+                       COLLEGE OR MORE               11       34.38            32       100.00
+
+                                                     Poverty level
+
+                                                                    Cumulative    Cumulative
+                           POVLL           Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           <100% FPL              4       12.50             4        12.50
+                           100-199% FPL           8       25.00            12        37.50
+                           200-399% FPL          11       34.38            23        71.88
+                           >=400% FPL             9       28.13            32       100.00
+
+                                                   Employment status
+
+                                                                              Cumulative    Cumulative
+                 WRKST                               Frequency     Percent     Frequency      Percent
+                 -------------------------------------------------------------------------------------
+                 FULL-TIME EMPLOYMENT                       6       18.75             6        18.75
+                 PART-TIME EMPLOYMENT                       6       18.75            12        37.50
+                 EMPLOYED, NOT AT WORK                      6       18.75            18        56.25
+                 UNEMPLOYED, LOOKING FOR WORK               7       21.88            25        78.13
+                 UNEMPLOYED, NOT LOOKING FOR WORK           7       21.88            32       100.00
+
+                                      Serious Psychological Distress (SPD) status
+
+                                                                 Cumulative    Cumulative
+                              SPD       Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              NO SPD          17       53.13            17        53.13
+                              SPD             15       46.88            32       100.00
+
+                                                      STD Testing
+
+                                                                Cumulative    Cumulative
+                                STD    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                No           32      100.00            32       100.00
